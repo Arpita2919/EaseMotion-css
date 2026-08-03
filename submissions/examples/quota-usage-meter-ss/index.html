@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Workspace Quota Meter with Pulsing Threshold Alerts | EaseMotion CSS</title>
+  <meta name="description" content="A modern SaaS quota usage component with dynamic multi-tier color states, pulsing threshold alerts, glassmorphic card design, and interactive controls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-wrapper">
+    <!-- Header -->
+    <header class="demo-header">
+      <div class="demo-header-badge">
+        <span class="badge-dot"></span>
+        SaaS Dashboard Component
+      </div>
+      <h1 class="demo-title">Workspace Quota Usage Meter</h1>
+      <p class="demo-subtitle">
+        Dynamic usage gauge featuring 3-tier threshold states (Safe &lt;75%, Warning 75-90%, Critical &gt;90%), pulsing glowing alert keyframes, and compact sidebar widget support.
+      </p>
+    </header>
+
+    <!-- Interactive Control Toolbar -->
+    <div class="demo-controls-card">
+      <div class="control-group">
+        <label for="usage-range" class="control-label">
+          Simulate Quota Usage: <span id="usage-val-text" class="highlight-val">84%</span>
+        </label>
+        <input type="range" id="usage-range" class="control-range" min="0" max="100" value="84">
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Quick Presets</span>
+        <div class="preset-buttons">
+          <button type="button" class="btn-preset" data-preset="40">Safe (40%)</button>
+          <button type="button" class="btn-preset" data-preset="82">Warning (82%)</button>
+          <button type="button" class="btn-preset btn-preset-danger" data-preset="96">Critical (96%)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Card Variant</span>
+        <div class="variant-toggle">
+          <button type="button" id="btn-var-full" class="btn-var active">Full Card</button>
+          <button type="button" id="btn-var-compact" class="btn-var">Sidebar Widget</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Container -->
+    <main class="workspace-area" id="workspace-area">
+      
+      <!-- FULL CARD VARIANT -->
+      <section id="quota-full-card" class="quota-card quota-card--full quota-state-warning">
+        <div class="quota-card-header">
+          <div class="quota-title-group">
+            <div class="quota-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="quota-heading">Storage & Token Consumption</h2>
+              <p class="quota-subtext">Enterprise Pro Workspace &bull; Monthly Limit</p>
+            </div>
+          </div>
+          <span id="quota-status-badge" class="quota-badge quota-badge--warning">
+            <span class="quota-badge-dot"></span>
+            <span id="quota-status-label">Warning Level</span>
+          </span>
+        </div>
+
+        <!-- Progress Bar Meter Track -->
+        <div class="quota-meter-wrapper">
+          <div class="quota-meter-info">
+            <span id="quota-used-text" class="quota-used-amount">8.4 GB of 10 GB used</span>
+            <span id="quota-percentage" class="quota-percentage-label">84%</span>
+          </div>
+
+          <div class="quota-track" 
+               role="progressbar" 
+               aria-valuenow="84" 
+               aria-valuemin="0" 
+               aria-valuemax="100" 
+               aria-valuetext="8.4 GB of 10 GB storage used (84%)"
+               id="quota-progressbar">
+            <div id="quota-bar-fill" class="quota-bar-fill" style="--progress: 84%;">
+              <div class="quota-bar-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Pulsing Threshold Banner Alert -->
+          <div id="quota-alert-banner" class="quota-alert-banner" aria-live="polite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span id="alert-banner-text">Critical Quota Threshold Reached! Upgrade plan to prevent service interruption.</span>
+          </div>
+        </div>
+
+        <div class="quota-card-footer">
+          <div class="quota-details-meta">
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Resets in 7 days
+            </span>
+            <span class="meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              12 Team Members
+            </span>
+          </div>
+          <button type="button" id="btn-upgrade" class="btn-upgrade">
+            <span>Upgrade Plan</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- COMPACT SIDEBAR WIDGET VARIANT -->
+      <section id="quota-compact-card" class="quota-card quota-card--compact quota-state-warning hidden">
+        <div class="compact-header">
+          <span class="compact-title">API Calls Quota</span>
+          <span id="compact-status-badge" class="quota-badge quota-badge--warning">84%</span>
+        </div>
+        
+        <div class="compact-meter-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" id="compact-progressbar">
+          <div id="compact-bar-fill" class="quota-bar-fill" style="--progress: 84%;"></div>
+        </div>
+        
+        <div class="compact-footer">
+          <span id="compact-subtext" class="compact-subtext">840K / 1M Requests</span>
+          <button type="button" class="btn-compact-upgrade">Upgrade</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Upgrade Prompt Modal / Popover -->
+    <div id="upgrade-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-labelledby="modal-title">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3 id="modal-title" class="modal-heading">Unlock Unlimited Workspace Quota</h3>
+        <p class="modal-desc">Upgrade to Enterprise Unlimited for unthrottled API throughput, 1TB cloud storage, and priority 24/7 SLA support.</p>
+        <div class="modal-actions">
+          <button type="button" id="modal-confirm" class="btn-modal-primary">Start 14-Day Free Trial</button>
+          <button type="button" id="modal-cancel" class="btn-modal-secondary">Maybe Later</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="demo-footer">
+      <p>EaseMotion CSS Collection &bull; SaaS Workspace Quota Meter with Pulsing Threshold Alerts</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
